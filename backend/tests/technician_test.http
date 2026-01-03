@@ -1,0 +1,41 @@
+# Kindly check the server port for 'technician' service before executing
+
+@port=8001
+
+### Create a technician [hashed_password = sha256_hash("secretpassword")]
+POST http://localhost:{{port}}/technicians
+Content-Type: application/json
+
+{
+  "email": "suryaa@example.com",
+  "phone": "9878763210",
+  "name": "Jane Doe",
+  "id_proof_type": "Aadhaar",  
+  "id_proof_number": "123401989101",
+  "hashed_password": "95d30169a59c418b52013315fc81bc99fdf0a7b03a116f346ab628496f349ed5",
+  "service_category": "Electrical Services"
+}
+
+### Sample TID, update the TID received on response here
+
+@TID=33d9a4f4-e084-462a-9f99-a720c3b0e8b7
+
+### Get technician by TID
+GET http://localhost:{{port}}/technicians/a5dc406a-d23c-43c2-af2d-e989bba5cfba
+### Get Technician by Email
+GET http://localhost:{{port}}/technicians?email=suryaa@example.com
+
+### Update Technician by TID
+PUT http://localhost:{{port}}/technicians/{{TID}} 
+Content-Type: application/json
+
+{
+  "service_category": "Plumbing Services",
+  "is_available": true
+}
+
+### Delete Technician by TID
+DELETE http://localhost:{{port}}/technicians/46fe5f22-f497-421a-a62b-d9f80a0f2005 
+
+### Get Available Technicians (Example)
+GET http://localhost:{{port}}/technicians/available?service_category=Plumbing%20Services&longitude=77.5946&latitude=12.9716
